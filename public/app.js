@@ -28,7 +28,7 @@ const dayText = (d, opts = { weekday: "long", day: "numeric", month: "long" }) =
   new Date(`${d}T00:00:00Z`).toLocaleDateString("fr-FR", { ...opts, timeZone: "UTC" });
 const shortDay = (d) => dayText(d, { day: "numeric", month: "short" });
 const shift = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
-const paint = (id) => `paint p${id % 8}`;
+const paint = (name) => `<i class="paint" data-i="${esc([...name][0].toUpperCase())}" aria-hidden="true"></i>`;
 const newId = () => crypto.randomUUID();
 
 let toastTimer;
@@ -96,7 +96,7 @@ function showSetup() {
 // ---------- Connexion ----------
 function showLogin() {
   const people = state.people;
-  const button = (p) => `<button type="button" class="person" data-id="${p.id}"><i class="${paint(p.id)}"></i>${esc(p.name)}</button>`;
+  const button = (p) => `<button type="button" class="person" data-id="${p.id}">${paint(p.name)}${esc(p.name)}</button>`;
   app.innerHTML = `${header()}<main class="narrow">
     <h1>Qui es-tu ?</h1>
     <div class="people">${people.filter((p) => p.role === "seller").map(button).join("")}</div>
@@ -238,7 +238,7 @@ function saleRows(list, { seller, day } = {}) {
     ].filter(Boolean).map(esc).join(" · ");
     return `<li class="${s.deleted ? "gone" : ""}">
       <div class="what">
-        ${seller ? `<span class="who"><i class="${paint(s.userId)}"></i>${esc(s.seller)}</span>` : ""}
+        ${seller ? `<span class="who">${paint(s.seller)}${esc(s.seller)}</span>` : ""}
         <strong>${esc(s.piece)}</strong><span class="bits">${bits}</span>
         ${s.note ? `<span class="bits">${esc(s.note)}</span>` : ""}
       </div>
@@ -274,7 +274,7 @@ function bindRows(root) {
 function showApp() {
   const admin = state.me.role === "admin";
   const tabs = [["ventes", "Ventes"], ["livrer", "À suivre"], ...(admin ? [["equipe", "Équipe"]] : [])];
-  app.innerHTML = `${header(`<div class="me"><i class="${paint(state.me.id)}"></i><span>${esc(state.me.name)}</span>
+  app.innerHTML = `${header(`<div class="me">${paint(state.me.name)}<span>${esc(state.me.name)}</span>
       <button type="button" class="quiet light" data-out>Sortir</button></div>`)}
     <nav class="tabs">${tabs.map(([k, t]) => `<button type="button" data-tab="${k}" ${k === tab ? 'aria-current="page"' : ""}>${t}<b data-count="${k}"></b></button>`).join("")}</nav>
     <main id="page"></main>
@@ -390,7 +390,7 @@ function showAdmin(page) {
       <div><dt>Reste à payer sur ces ventes</dt><dd>${money(owed(live))}</dd></div></dl>
     <div class="cols">
       <section><h2>Par vendeuse</h2><table><thead><tr><th>Nom</th><th>Pièces</th><th>Total</th></tr></thead><tbody>
-        ${bySeller.map(({ u, list }) => `<tr><td><i class="${paint(u.id)}"></i>${esc(u.name)}</td><td>${pieces(list)}</td><td>${money(total(list))}</td></tr>`).join("")}</tbody></table></section>
+        ${bySeller.map(({ u, list }) => `<tr><td>${paint(u.name)}${esc(u.name)}</td><td>${pieces(list)}</td><td>${money(total(list))}</td></tr>`).join("")}</tbody></table></section>
       <section><h2>Argent reçu, par mode</h2>${received.length ? `<table><thead><tr><th>Mode</th><th>Versements</th><th>Total</th></tr></thead><tbody>
         ${group(received, "method").map((l) => `<tr><td>${esc(l[0].method)}</td><td>${l.length}</td><td>${money(cash(l))}</td></tr>`).join("")}</tbody></table>` : `<p class="hint">Rien pour cette période.</p>`}</section>
     </div>
@@ -433,7 +433,7 @@ function showTeam(page) {
   const missing = users.filter((u) => u.active && !u.hasCode).length;
   page.innerHTML = `<div class="row"><h1>Équipe</h1><button type="button" class="quiet" data-new>Ajouter une personne</button></div>
     ${missing ? `<p class="lead">${plural(missing, "personne")} sans code. Appuie sur « Créer le code » pour leur ouvrir l'accès.</p>` : ""}
-    <ul class="team">${users.map((u) => `<li class="${u.active ? "" : "off"}"><i class="${paint(u.id)}"></i>
+    <ul class="team">${users.map((u) => `<li class="${u.active ? "" : "off"}">${paint(u.name)}
       <div><strong>${esc(u.name)}</strong><span class="bits">${u.role === "admin" ? "Voit tout" : "Vend"}${u.active ? "" : " · Accès coupé"}</span></div>
       <button type="button" class="quiet" data-user="${u.id}" aria-label="${u.hasCode ? "Modifier" : "Créer le code de"} ${esc(u.name)}">${u.hasCode ? "Modifier" : "Créer le code"}</button></li>`).join("")}</ul>`;
   page.querySelector("[data-new]").addEventListener("click", () => userForm());
