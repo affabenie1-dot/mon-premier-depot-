@@ -1,0 +1,8 @@
+{
+  "name": "magic-hand",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  // Sans identifiant : Cloudflare crée la base tout seul au premier déploiement.
+  "d1_databases": [{ "binding": "DB", "database_name": "magic-hand" }]
+}
