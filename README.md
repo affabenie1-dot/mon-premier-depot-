@@ -6,7 +6,7 @@ Site pour les vendeuses et la gestionnaire de Magic Hand. Chaque vendeuse entre 
 
 1. Sur dash.cloudflare.com, ouvrir **Workers & Pages**, puis **Create** et **Import a repository**.
 2. Connecter GitHub et choisir `mon-premier-depot-`.
-3. Garder les réglages proposés (commande de déploiement : `npx wrangler deploy`), puis lancer le déploiement. La base de données est créée automatiquement.
+3. Comme branche de production, choisir `claude/sharp-brown-8rdvlq` (tant que le site n'est pas sur `main`). Garder les autres réglages proposés (commande de déploiement : `npx wrangler deploy`), puis lancer le déploiement. La base de données est créée automatiquement.
 4. **Ouvrir tout de suite l'adresse du site** et créer l'accès gestionnaire : la première personne qui l'ouvre peut le créer.
 5. Dans l'onglet **Équipe**, créer le code de chaque vendeuse.
 
