@@ -1,4 +1,4 @@
-@font-face { font-family: Bricolage; src: url(/fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Montserrat; src: url(/fonts/montserrat.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
   --ink: #000; --soft: #5c5c5c; --line: #dcdcdc; --wash: #f3f3f3; --cloth: #fff;
   --brand: #000; --bad: #b3202c;
@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--cloth); color: var(--ink); font: 400 1rem/1.45 Bricolage, system-ui, sans-serif; }
+body { margin: 0; background: var(--cloth); color: var(--ink); font: 400 1rem/1.45 Montserrat, system-ui, sans-serif; }
 h1, h2, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 h1 { font-size: 1.6rem; line-height: 1.15; font-weight: 700; text-wrap: balance; }
@@ -16,11 +16,15 @@ button { cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
 :focus-visible { outline: 3px solid #767676; outline-offset: 2px; }
 
-/* En-tête : une bande de peinture au bord irrégulier */
-.top { background: var(--brand); color: #fff; padding: 1rem 1rem 1.9rem;
-  clip-path: polygon(0 0,100% 0,100% 82%,94% 88%,87% 84%,79% 95%,70% 89%,61% 97%,52% 90%,41% 100%,33% 91%,24% 96%,15% 86%,7% 93%,0 85%); }
-.bar { max-width: 60rem; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.logo { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+/* En-tête : logo de la charte, puis une bande du motif de la marque */
+.top { background: #000; color: #fff; }
+.top::after { content: ""; display: block; height: 1.75rem; background: url(/motif.svg) center / auto 100% repeat-x; }
+.bar { max-width: 60rem; margin: auto; padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.logo { display: block; width: 9rem; height: auto; }
+.brand { flex: none; }
+.brand:only-child { padding: 1rem 0 .5rem; margin: auto; }
+.brand:only-child .logo { width: 16rem; }
+.brand p { margin-top: .5rem; font-size: 1.05rem; line-height: 1.2; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
 .me { display: flex; align-items: center; gap: .5rem; min-width: 0; }
 .me span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -30,8 +34,8 @@ main { max-width: 60rem; margin: auto; padding: 1.25rem 1rem 7rem; }
 .loading { padding: 3rem 1rem; text-align: center; color: var(--soft); }
 .sub { margin: 2rem 0 0; color: var(--soft); font-size: 1rem; }
 
-/* Tache de peinture noire avec l'initiale de la personne */
-.paint { display: inline-grid; place-items: center; flex: none; width: 1.5em; height: 1.5em; background: #000; color: #fff; border-radius: 58% 42% 47% 53% / 45% 60% 40% 55%; }
+/* Pastille avec l'initiale de la personne */
+.paint { display: inline-grid; place-items: center; flex: none; width: 1.5em; height: 1.5em; background: #000; color: #fff; border-radius: 50%; }
 .paint::before { content: attr(data-i); font-size: .8em; line-height: 1; font-style: normal; font-weight: 700; }
 .me .paint { background: #fff; color: #000; }
 
@@ -72,7 +76,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .hint { color: var(--soft); font-size: .92rem; }
 
 .tabs { position: sticky; top: 0; z-index: 2; background: var(--cloth); display: flex; gap: .25rem; max-width: 60rem; margin: auto; padding: .25rem 1rem; border-bottom: 1px solid var(--line); }
-.tabs button { min-height: 2.9rem; padding: 0 .8rem; background: none; border: 0; border-bottom: 3px solid transparent; font-weight: 600; color: var(--soft); }
+.tabs button { min-height: 2.9rem; padding: 0 clamp(.4rem, 2.5vw, .8rem); white-space: nowrap; background: none; border: 0; border-bottom: 3px solid transparent; font-weight: 600; color: var(--soft); }
 .tabs [aria-current] { color: var(--brand); border-color: var(--brand); }
 .tabs b:not(:empty) { margin-left: .4rem; padding: .05rem .45rem; border-radius: 99px; background: #000; color: #fff; font-size: .85rem; }
 

@@ -1,6 +1,6 @@
 {
-  "name": "Magic Hand",
-  "short_name": "Magic Hand",
+  "name": "Magichands CI",
+  "short_name": "Magichands CI",
   "lang": "fr",
   "start_url": "/",
   "display": "standalone",
@@ -32,5 +32,5 @@
   ],
   "id": "/",
   "scope": "/",
-  "description": "Point journalier des ventes Magic Hand"
+  "description": "Point journalier des ventes Magichands CI"
 }

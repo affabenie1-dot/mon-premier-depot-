@@ -1,4 +1,4 @@
-// API de Magic Hand : comptes à code, ventes, suivi des livraisons.
+// API de Magichands CI : comptes à code, ventes, suivi des livraisons.
 // Le fuseau d'Abidjan est UTC+0 toute l'année : le jour UTC est le jour de la boutique.
 
 const SELLERS = ["Nafolo", "Pamela", "Isabelle", "Alida Vincent", "Remplaçant"];

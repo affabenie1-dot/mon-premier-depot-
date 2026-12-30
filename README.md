@@ -1,6 +1,6 @@
-# Magic Hand – point journalier des ventes
+# Magichands CI – point journalier des ventes
 
-Site pour les vendeuses et la gestionnaire de Magic Hand. Chaque vendeuse entre avec son code et saisit ses ventes ; la gestionnaire voit tout.
+Site pour les vendeuses et la gestionnaire de Magichands CI. Chaque vendeuse entre avec son code et saisit ses ventes ; la gestionnaire voit tout.
 
 ## Mettre en ligne (Cloudflare)
 

@@ -69,7 +69,7 @@ function onSubmit(form, action) {
   });
 }
 
-const header = (right = "") => `<header class="top"><div class="bar"><p class="logo">Magic Hand</p>${right}</div></header>`;
+const header = (right = "") => `<header class="top"><div class="bar"><div class="brand"><img class="logo" src="/logo.svg" width="333" height="37" alt="Magichands CI">${right ? "" : "<p>Vous portez une histoire</p>"}</div>${right}</div></header>`;
 const codeInput = (min, attrs = "required") =>
   `<input name="code" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" minlength="${min}" maxlength="10" ${attrs}>`;
 
@@ -451,7 +451,7 @@ function downloadCsv(list) {
   const url = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.map(cell).join(";")).join("\r\n")], { type: "text/csv" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = `magic-hand-${filter.from}${filter.to === filter.from ? "" : `-au-${filter.to}`}.csv`;
+  a.download = `magichands-ci-${filter.from}${filter.to === filter.from ? "" : `-au-${filter.to}`}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
