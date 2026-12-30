@@ -40,6 +40,10 @@ main { max-width: 60rem; margin: auto; padding: 1.25rem 1rem 7rem; }
 .person:hover { background: #e6e6e6; }
 .person .paint { font-size: 1.5rem; }
 
+.install { width: 100%; min-height: 3.25rem; margin-top: 2rem; background: #fff; border: 2px solid #000; border-radius: 10px; font-weight: 650; }
+.install:hover { background: var(--wash); }
+.steps { margin: 0 0 1rem; padding-left: 1.4rem; display: grid; gap: .75rem; font-size: 1.05rem; }
+
 .main { width: 100%; min-height: 3.25rem; padding: .5rem 1.25rem; border: 0; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 650; font-size: 1.05rem; }
 .main:hover:enabled { background: #333; }
 .quiet { min-height: 2.75rem; padding: .25rem .6rem; background: none; border: 0; border-radius: 8px; color: var(--brand); font-weight: 600; }

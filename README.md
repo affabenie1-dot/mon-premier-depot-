@@ -10,6 +10,10 @@ Site pour les vendeuses et la gestionnaire de Magic Hand. Chaque vendeuse entre 
 4. **Ouvrir tout de suite l'adresse du site** et créer l'accès gestionnaire : la première personne qui l'ouvre peut le créer.
 5. Dans l'onglet **Équipe**, créer le code de chaque vendeuse.
 
+## Installer sur les téléphones
+
+Ouvrir l'adresse du site dans Chrome (Android) ou Safari (iPhone), puis appuyer sur **Installer l'application** en bas de la page d'accueil.
+
 ## Règles
 
 - Une vendeuse voit seulement ses ventes. Elle les modifie le jour même ; ensuite elle change seulement la livraison et encaisse les restes.

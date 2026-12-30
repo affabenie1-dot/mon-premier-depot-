@@ -93,6 +93,32 @@ function showSetup() {
   });
 }
 
+// ---------- Installer sur le téléphone ----------
+let installEvent;
+const installed = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; });
+addEventListener("appinstalled", () => {
+  installEvent = null;
+  document.querySelector("[data-install]")?.remove();
+  toast("Application installée");
+});
+
+async function install() {
+  if (installEvent) {
+    const e = installEvent;
+    installEvent = null; // l'événement ne sert qu'une fois
+    await e.prompt();
+    return;
+  }
+  // Un iPad récent se présente comme un Mac, mais avec un écran tactile.
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const steps = apple
+    ? ["Ouvre ce site dans Safari.", "Appuie sur le bouton Partager (le carré avec une flèche vers le haut).", "Choisis « Sur l'écran d'accueil », puis « Ajouter »."]
+    : ["Ouvre ce site dans Chrome.", "Appuie sur les trois points en haut à droite.", "Choisis « Ajouter à l'écran d'accueil » ou « Installer l'application »."];
+  openSheet("Installer l'application", `<ol class="steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>
+    <p class="hint">Si tu as ouvert le lien depuis WhatsApp, ouvre-le d'abord dans ${apple ? "Safari" : "Chrome"}.</p>`);
+}
+
 // ---------- Connexion ----------
 function showLogin() {
   const people = state.people;
@@ -101,7 +127,9 @@ function showLogin() {
     <h1>Qui es-tu ?</h1>
     <div class="people">${people.filter((p) => p.role === "seller").map(button).join("")}</div>
     <h2 class="sub">Gestion et comptabilité</h2>
-    <div class="people">${people.filter((p) => p.role === "admin").map(button).join("")}</div></main>`;
+    <div class="people">${people.filter((p) => p.role === "admin").map(button).join("")}</div>
+    ${installed() ? "" : `<button type="button" class="install" data-install>Installer l'application</button>`}</main>`;
+  app.querySelector("[data-install]")?.addEventListener("click", install);
   app.querySelectorAll(".person").forEach((b) => b.addEventListener("click", () => {
     const p = people.find((x) => x.id === Number(b.dataset.id));
     openSheet(p.name, `<form class="stack">
